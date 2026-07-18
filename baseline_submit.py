@@ -55,7 +55,7 @@ def sim(a: str, b: str) -> float:
 
 
 def load_samples(path="dataset samples.json") -> pd.DataFrame:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         s = pd.DataFrame(json.load(f))
     s["context"] = s["context"].fillna("[NULL]")
     return s
